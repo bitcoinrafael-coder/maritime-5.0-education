@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Integrasi Quantum, AI & MHV – Maritime Industry 5.0 | Rafael Sukirno, CE</title>
+  <meta name="description" content="Studi komprehensif oleh Rafael Sukirno, CE: Integrasi Quantum-Enhanced IoT, AI Automation, dan Marine High Voltage dalam kerangka Maritime Industry 5.0 di Surabaya, Indonesia.">
+  
+  <!-- Ikon -->
+  <link rel="icon" href="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='18' font-size='18'>🚢</text></svg>">
+
+  <!-- Gaya CSS Internal -->
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --text-light: #1f2937;
+      --bg-dark: #111827;
+      --text-dark: #f9fafb;
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --accent: #7c3aed;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --gray-100: #f3f4f6;
+      --gray-800: #1f2937;
+      --border-light: #e5e7eb;
+      --border-dark: #374151;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--text-light);
+      background-color: var(--bg-light);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      color: var(--text-dark);
+      background-color: var(--bg-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 0;
+    }
+
+    body.dark header {
+      background: rgba(17, 24, 39, 0.9);
+      border-color: var(--border-dark);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-800);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    body.dark .nav-links a {
+      color: #d1d5db;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    body.dark .nav-links a.active,
+    body.dark .nav-links a:hover {
+      color: #93c5fd;
+    }
+
+    .theme-toggle, .menu-toggle {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--gray-800);
+    }
+
+    body.dark .theme-toggle,
+    body.dark .menu-toggle {
+      color: #d1d5db;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      padding: 6rem 0 4rem;
+      text-align: center;
+    }
+
+    body.dark .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+
+    body.dark .hero h1 {
+      color: var(--text-dark);
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: var(--gray-800);
+    }
+
+    body.dark .hero p {
+      color: #cbd5e1;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--text-light);
+    }
+
+    body.dark .section-title {
+      color: var(--text-dark);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .card {
+      border: 1px solid var(--border-light);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      background: white;
+    }
+
+    body.dark .card {
+      background: #1f2937;
+      border-color: var(--border-dark);
+      color: var(--text-dark);
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+    body.dark .card h3 {
+      color: #93c5fd;
+    }
+
+    .image-container {
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .image-container img {
+      max-width: 100%;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .citation {
+      font-size: 0.875rem;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+
+    body.dark .citation {
+      color: #93c5fd;
+      background: #1e3a8a;
+    }
+
+    .highlight-box {
+      padding: 1.5rem;
+      border-left: 4px solid var(--primary);
+      margin: 2rem 0;
+      background: var(--primary-light);
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    body.dark .highlight-box {
+      background: #1e3a8a;
+      color: #dbeafe;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border-light);
+      color: var(--gray-800);
+    }
+
+    body.dark footer {
+      border-color: var(--border-dark);
+      color: #9ca3af;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu.active {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">🚢 Maritime 5.0 Research</div>
+      <nav>
+        <div class="nav-links" id="navLinks">
+          <a href="#introduction">Pendahuluan</a>
+          <a href="#quantum-iot">Quantum-IoT</a>
+          <a href="#ai-automation">AI & Automasi</a>
+          <a href="#mhv-systems">Sistem MHV</a>
+          <a href="#integration">Integrasi</a>
+          <a href="#challenges">Tantangan</a>
+          <a href="#conclusion">Kesimpulan</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </nav>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#introduction">Pendahuluan</a>
+      <a href="#quantum-iot">Quantum-IoT</a>
+      <a href="#ai-automation">AI & Automasi</a>
+      <a href="#mhv-systems">Sistem MHV</a>
+      <a href="#integration">Integrasi</a>
+      <a href="#challenges">Tantangan</a>
+      <a href="#conclusion">Kesimpulan</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container">
+      <h1>Integrasi Quantum-Enhanced IoT, Sistem Automasi Cerda AI, dan Teknologi Marine High Voltage dalam Kerangka Maritime Industry 5.0</h1>
+      <p>Studi komprehensif oleh Rafael Sukirno, CE — The Survive Maritime, Edu-tech, Surabaya, Indonesia</p>
+    </div>
+  </div>
+
+  <!-- Introduction -->
+  <section id="introduction">
+    <div class="container">
+      <h2 class="section-title">Pendahuluan</h2>
+      <div class="card-grid">
+        <div class="card">
+          <p>Penelitian ini merupakan studi komprehensif yang menggabungkan empat pilar utama: (1) Automasi & Kecerdasan Buatan untuk pengambilan keputusan otonom di maritim, (2) Teknologi Kuantum meliputi komputasi kuantum, sensor kuantum, dan komunikasi teraman (QKD), (3) Sistem Marine High Voltage (MHV) sebagai tulang punggung energi kapal listrik dan pelabuhan hijau, serta (4) Integrasi ketiganya dalam arsitektur terpadu berbasis Industry 5.0.<span class="citation"><a href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/quantum-logistics" target="_blank">[1]</a></span></p>
+        </div>
+        <div class="card">
+          <p>Penelitian bersifat multidimensi—menggabungkan aspek teknis, ekonomi, regulasi, dan implementasi strategis—dengan fokus pada studi kelayakan, simulasi skenario nyata (seperti kapal feeder listrik otonom di Laut Jawa), dan penyusunan roadmap implementasi jangka panjang.<span class="citation"><a href="https://www.precedenceresearch.com/marine-quantum-sensing-market" target="_blank">[4]</a></span></p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <strong>Cakupan Penelitian:</strong>
+        <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+          <li>Analisis TCO/ROI untuk sistem terintegrasi</li>
+          <li>Tantangan regulasi di Indonesia dan global</li>
+          <li>Peran stakeholder seperti BUMN (PELINDO, PAL), pemerintah (Kemenko Marves, BRIN)</li>
+          <li>Studi kelayakan teknis dan ekonomi</li>
+          <li>Simulasi skenario nyata di Laut Jawa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quantum-IoT -->
+  <section id="quantum-iot" style="background: var(--gray-100);">
+    <div class="container">
+      <h2 class="section-title">Integrasi Quantum-Enhanced IoT</h2>
+      
+      <div class="card">
+        <h3>Teknologi Navigasi Kuantum</h3>
+        <p>Sistem navigasi berbasis GNSS sangat rapuh karena kerentanan terhadap peretasan, spoofing, jamming, kondisi kosmik yang buruk, dan kinerja buruk di lintang tinggi. Sistem navigasi inersia (INS) mengalami drift yang bergantung waktu dan membutuhkan kalibrasi eksternal secara berkala, menjadikannya tidak cocok untuk misi laut otonom jangka panjang.<span class="citation"><a href="https://ieeexplore.ieee.org/document/10965754/" target="_blank">[3]</a></span></p>
+        
+        <div class="highlight-box" style="border-left-color: var(--success); background: #dcfce7; margin-top: 1rem;">
+          <strong>Solusi Quantum Sensing:</strong> Sensor kuantum seperti gravimeter interferometer atom dingin, magnetometer NV-diamond, dan giroskop interferometer atom menyediakan solusi navigasi yang bebas drift dan tahan terhadap gangguan eksternal.<span class="citation"><a href="https://www.precedenceresearch.com/marine-quantum-sensing-market" target="_blank">[4]</a></span>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="border-left-color: var(--accent); background: #ede9fe; margin-top: 2rem;">
+        <strong>Quantum Key Distribution (QKD):</strong> QKD secara eksplisit dikutip untuk mengamankan data pelacakan pengiriman antara pusat logistik untuk mengurangi serangan siber, yang secara langsung mendukung persyaratan keamanan siber untuk kapal laut otonom dan infrastruktur pelabuhan dalam Maritime Industry 5.0.<span class="citation"><a href="https://quantumzeitgeist.com/quantum-computing-in-logistics-optimizing-supply-chains/" target="_blank">[2]</a></span><br>
+        <em>Insiden pembajakan AIS kapal Eclipse pada Mei 2025 menunjukkan kerentanan nyata terhadap manipulasi data navigasi maritim.<span class="citation"><a href="https://www.linkedin.com/pulse/securing-maritime-shipping-post-quantum-encryption-kevin-l-jackson-kq6ie" target="_blank">[16]</a></span></em>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Automation -->
+  <section id="ai-automation">
+    <div class="container">
+      <h2 class="section-title">Sistem Automasi & Kecerdasan Buatan</h2>
+      
+      <div class="card">
+        <h3>Algoritma Penghindaran Tabrakan Otonom</h3>
+        <p>Kapal Yara Birkeland di Norwegia adalah kapal kontainer otonom dan sepenuhnya listrik pertama di dunia dengan kapasitas lebih dari 10 TEUs, memberikan efisiensi 15% dan pengurangan biaya operasional 20%.<span class="citation"><a href="https://www.linkedin.com/pulse/self-driving-ships-real-world-5-uses-youll-actually-see-nlwbf/" target="_blank">[25]</a></span></p>
+        <p>Total biaya pembangunan NOK 250 juta (USD 29 juta) dengan NOK 134 juta (USD 16.7 juta) bantuan dari Enova SF.<span class="citation"><a href="https://www.cell.com/heliyon/fulltext/S2405-8440(23)02389-7" target="_blank">[26]</a></span></p>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3>AI Agents dalam Sistem Maritim Otonom</h3>
+        <p>AI agents adalah entitas cerdas khusus yang tertanam dalam sistem AI yang lebih luas; mereka melakukan pengambilan keputusan real-time menggunakan machine learning (misalnya reinforcement learning, RNNs), computer vision, dan sensor fusion.<span class="citation"><a href="https://www.mdpi.com/2076-3417/15/9/4986" target="_blank">[13]</a></span></p>
+        <p>Hanya 4 dari 48 publikasi peer-reviewed yang diuji dalam lapangan nyata, menunjukkan kesenjangan antara simulasi dan implementasi nyata.<span class="citation"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8481591/" target="_blank">[9]</a></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MHV Systems -->
+  <section id="mhv-systems" style="background: var(--gray-100);">
+    <div class="container">
+      <h2 class="section-title">Sistem Marine High Voltage (MHV)</h2>
+      
+      <div class="card">
+        <h3>Standarisasi dan Persyaratan Teknis</h3>
+        <p>IEC/IEEE 80005-1:2012 adalah standar internasional dasar untuk High Voltage Shore Connection (HVSC), yang menentukan protokol untuk menghubungkan, mentransmisikan, mengkonversi, mendistribusikan, mengontrol, dan memonitor sistem HVSC.<span class="citation"><a href="https://www.mdpi.com/2077-1312/12/2/322" target="_blank">[21]</a></span></p>
+        <p>Tegangan rendah maritim (LV) didefinisikan sebagai tegangan di bawah 1.000 V AC (1 kV); tegangan tinggi (HV) merujuk pada tegangan di atas 1.000 V AC (1 kV). Tegangan sistem HV maritim tipikal adalah 3.3 kV, 6.6 kV, atau 11 kV.<span class="citation"><a href="https://www.linkedin.com/posts/marius-van-wyk-marine-electrician_in-marine-practice-voltages-below-1000-activity-7362106963700146177-3IdZ" target="_blank">[22]</a></span></p>
+      </div>
+
+      <div class="highlight-box" style="background: #fee2e2; border-left-color: var(--danger); margin-top: 2rem;">
+        <strong>Persyaratan Operasional dan Keamanan:</strong>
+        <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+          <li>Pentanahan peralatan yang terisolasi secara wajib</li>
+          <li>Akses yang sangat terbatas ke area tegangan tinggi</li>
+          <li>Prosedur isolasi yang formal dan didokumentasikan</li>
+          <li>Penggunaan instrumen uji tegangan tinggi yang terkalibrasi</li>
+          <li>Pentanahan netral melalui Resistor Pentanahan Netral (NERs)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integration -->
+  <section id="integration">
+    <div class="container">
+      <h2 class="section-title">Integrasi dalam Maritime Industry 5.0</h2>
+      
+      <div class="card">
+        <h3>Quantum Machine Learning</h3>
+        <p>Quantum Machine Learning (QML) menggabungkan prinsip-prinsip mekanika kuantum—superposisi, entanglement, dan paralelisme kuantum—dengan machine learning untuk mencapai kemampuan komputasi di luar batas klasik.<span class="citation"><a href="https://dl.acm.org/doi/10.1145/3764582" target="_blank">[19]</a></span></p>
+        <p>Algoritma kunci termasuk QAOA, QSVM, dan QNN yang dapat mengoptimalkan rute logistik maritim dengan pengurangan konsumsi bahan bakar dan emisi CO₂ hingga 35%.<span class="citation"><a href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/quantum-logistics" target="_blank">[1]</a></span></p>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3>Kasus Penggunaan IBM dan ExxonMobil</h3>
+        <p>IBM dan ExxonMobil berkolaborasi untuk memodelkan rute inventaris maritim pada perangkat kuantum, menganalisis strategi rute kendaraan dan inventaris untuk operasi pengiriman LNG.<span class="citation"><a href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/quantum-logistics" target="_blank">[1]</a></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Challenges -->
+  <section id="challenges" style="background: var(--gray-100);">
+    <div class="container">
+      <h2 class="section-title">Tantangan dan Implementasi</h2>
+      
+      <div class="card">
+        <h3>Regulasi dan Standarisasi</h3>
+        <p>EU AI Act (Regulation (EU) 2024/1689) menetapkan kerangka regulasi berbasis risiko untuk sistem AI yang diterapkan pada Maritime Autonomous Surface Ships (MASS), mengkategorikannya ke dalam Risiko Tinggi.<span class="citation"><a href="https://www.mdpi.com/2075-471X/13/5/61" target="_blank">[17]</a></span></p>
+        <p>IACS Unified Requirements E26 dan E27 untuk keamanan siber menjadi wajib untuk semua kapal yang dipesan untuk konstruksi pada atau setelah 1 Januari 2024.<span class="citation"><a href="https://www.dnv.com/news/2022/iacs-unified-requirements-for-cyber-security-mandatory-from-1-january-2024-227429/" target="_blank">[30]</a></span></p>
+      </div>
+
+      <div class="highlight-box" style="background: #ffedd5; border-left-color: var(--warning); margin-top: 2rem;">
+        <strong>Tantangan Implementasi:</strong>
+        <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+          <li>Keterbatasan cakupan COLREGs dalam sistem AI</li>
+          <li>Kurangnya standar internasional untuk validasi sistem otonom</li>
+          <li>Kebutuhan pelatihan operator MASS yang belum terstandarisasi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusion -->
+  <section id="conclusion">
+    <div class="container">
+      <h2 class="section-title">Kesimpulan</h2>
+      
+      <div class="card">
+        <p>Penelitian ini menunjukkan bahwa integrasi Quantum-Enhanced IoT, sistem automasi cerdas berbasis AI, dan teknologi Marine High Voltage dalam kerangka Maritime Industry 5.0 dapat menciptakan ekosistem maritim yang otonom, efisien energi, aman siber, dan berkelanjutan.<span class="citation"><a href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/quantum-logistics" target="_blank">[1]</a></span></p>
+        <p>Implementasi sistem ini menunjukkan potensi pengurangan konsumsi bahan bakar, emisi CO₂, dan biaya operasional sebesar 35%.<span class="citation"><a href="https://www.linkedin.com/pulse/quantum-ai-revolutionizing-marine-biology-maritime-industries-zafar-ahe3f" target="_blank">[15]</a></span></p>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 2rem;">
+        <strong>Rekomendasi Strategis:</strong>
+        <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+          <li>Pengembangan standar internasional untuk sistem otonom maritim</li>
+          <li>Investasi dalam pelatihan operator sistem MASS</li>
+          <li>Kolaborasi antara BUMN, pemerintah, dan mitra internasional</li>
+          <li>Integrasi teknologi kuantum dalam sistem navigasi dan keamanan</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Developed by Rafael Sukirno, CE melalui The Survive Maritime, Edu-tech di Surabaya, Indonesia</p>
+      <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+        © 2026 — Semua referensi tersedia dalam tautan tercantum. File ini dapat digunakan untuk studi offline.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Toggle dark mode
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    // Check for saved theme preference or respect OS preference
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      const isDark = body.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          mobileMenu.classList.remove('active');
+        }
+      });
+    });
+
+    // Active link highlighting
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section[id]');
+      const scrollPos = window.scrollY + 100;
+
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const bottom = top + section.offsetHeight;
+        const id = section.getAttribute('id');
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        const mobileLink = document.querySelector(`.mobile-menu a[href="#${id}"]`);
+
+        if (scrollPos >= top && scrollPos <= bottom) {
+          if (link) link.classList.add('active');
+          if (mobileLink) mobileLink.style.color = '#3b82f6';
+        } else {
+          if (link) link.classList.remove('active');
+          if (mobileLink) mobileLink.style.color = '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
